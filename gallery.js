@@ -1,7 +1,7 @@
 
 (function(){
   const cfg = window.SITE_CONFIG || {};
-  // Instagram Embeds (optional)
+  // Instagram
   const igContainer = document.querySelector('[data-ig-embeds]');
   if (igContainer && Array.isArray(cfg.instagramPosts)) {
     cfg.instagramPosts.forEach(url => {
@@ -19,14 +19,13 @@
       document.body.appendChild(s);
     }
   }
-  // YouTube Embeds
+  // YouTube individual
   const ytContainer = document.querySelector('[data-yt-embeds]');
   if (ytContainer && Array.isArray(cfg.youtubeVideos)) {
     cfg.youtubeVideos.forEach(id => {
       const iframe = document.createElement('iframe');
       iframe.loading = 'lazy';
-      iframe.allow =
-        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.allowFullscreen = true;
       iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(id);
       ytContainer.appendChild(iframe);
@@ -34,8 +33,7 @@
   }
 })();
 
-
-// Дополнительно: если указан плейлист загрузок канала, вставляем как один плеер
+// Playlist (uploads)
 (function(){
   const cfg = window.SITE_CONFIG || {};
   const ytContainer = document.querySelector('[data-yt-embeds]');
